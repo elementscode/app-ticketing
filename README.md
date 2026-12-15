@@ -1,102 +1,33 @@
-![Ticket sales with QR check-in, built by Claude Code on Elements: the admin sales page with five upcoming shows, their gig posters, tickets sold, revenue and tonight's live check-in count.](https://elements.dev/demos/01a0f43a-6df4-7722-a448-0d34d942bb2f/poster?v=a2d0076cfaf9)
+![Ticketing: Tickets sold, revenue and check-ins across the upcoming shows, with a row for each show.](.github/ticketing.png)
 
-# Build your own ticketing app
+# Ticketing
 
-This repo is a finished ticketing app, built by Claude Code on Elements. One command runs your own copy. Use the app as it is, or ask Claude Code for the changes you want.
+An open source ticketing app for a small music venue, with a public show calendar, card checkout, QR code tickets by email and a phone door check-in. Use the ticketing app as it is, or ask an AI agent such as Claude Code for each change your venue needs.
 
-Shows with posters and ticket types, card checkout, one QR code per ticket by email, sales per show, and a phone door check-in with a live count. The [demo page](https://elements.dev/demos/01a0f43a-6df4-7722-a448-0d34d942bb2f) has the prompt that built this app. The source is MIT licensed.
+**[Run the ticketing app on your machine](https://elements.dev/apps/ticketing)**
 
-## Run it on your machine
+The app's code is open source and MIT licensed. You pay for the Elements tooling, and a free trial gets you started. Need help? Write to hello@elements.dev.
 
-Use a terminal or VS Code. Both end with your own copy of this app running.
+## Features
 
-### Terminal
+- **Show calendar.** Fans see the upcoming shows with their posters, doors and show times, ticket prices and how many tickets are left.
+- **Card checkout.** A fan buys tickets with a card and an email address. No account is needed.
+- **QR code tickets.** After payment the fan gets an email with one QR code for each ticket, and a page that shows the same tickets.
+- **Door check-in.** Door staff scan a ticket's QR code with the phone camera, or search by name, email or code, and check each ticket in once.
+- **Sales per show.** An admin sees tickets sold, revenue and the number checked in for each show, and can change how many tickets of each type are for sale.
+- **Shows and ticket types.** An admin adds a show with a poster image and adds ticket types with a price and a quantity.
 
-Paste this into a terminal. It installs Elements, creates your copy of this app and starts it.
+## Elements
 
-macOS and Linux:
+You continue building the ticketing app with your own AI agent and the Elements tooling.
 
-```bash
-curl -fsSL "https://elements.dev/install?create=gatestub&scaffold=demo-gatestub" | sh
-```
+Elements is a build server, full stack framework, Postgres database and deployment, engineered as one system. This ticketing app is built with these parts of Elements:
 
-Windows, in PowerShell:
+- **Live tables.** Ticket types are a live table, so the sold, left and checked in numbers change on every open sales and door screen.
+- **Sign-in and sessions.** Admin and door staff accounts sign in to their own pages. Fans buy without an account.
+- **Jobs.** A background job emails the QR code tickets after an order is paid.
+- **Email.** The ticket email lists each ticket with its QR code.
+- **RPC functions.** The browser calls server functions directly, such as the function that checks a ticket in at the door.
+- **File uploads.** An admin uploads a poster image when adding a show.
 
-```powershell
-irm "https://elements.dev/install.ps1?create=gatestub&scaffold=demo-gatestub" | iex
-```
-
-If Elements is already installed:
-
-```bash
-elements create gatestub -scaffold=elementscode/demo-gatestub
-cd gatestub
-elements start
-```
-
-### VS Code
-
-**1. Install Elements.** In VS Code, choose Terminal › New Terminal from the menu, paste the command for your system and press Enter.
-
-macOS and Linux:
-
-```bash
-curl -fsSL https://elements.dev/install | sh
-```
-
-Windows:
-
-```powershell
-irm https://elements.dev/install.ps1 | iex
-```
-
-**2. Create your copy of this app.** Still in VS Code, open the command palette (Shift+Command+P on a Mac, Ctrl+Shift+P on Windows and Linux), type `new app`, select **Elements: New App** and press Enter. Paste this into the name box and press Enter:
-
-```text
-gatestub -scaffold=elementscode/demo-gatestub
-```
-
-Your copy of this app opens in VS Code with a terminal and Claude Code on the left.
-
-**3. Start your app.** Paste this into that VS Code terminal and press Enter:
-
-```bash
-elements start
-```
-
-Your app opens in VS Code's browser.
-
-The [getting started guide](https://elements.dev/start) shows each step with screenshots. Need help? Write to hello@elements.dev.
-
-## Payments
-
-Fans pay by card through Stripe Checkout. Without a key, payments run through
-the built-in test checkout: the pay button opens an in-app page with the order
-and a Pay button, and paying issues the tickets and sends their email exactly
-as a real payment does. For real Stripe Checkout, add a Stripe secret key
-(sandbox keys are free at
-[dashboard.stripe.com/register](https://dashboard.stripe.com/register)) as
-`STRIPE_SECRET_KEY` in `config/env/development.env`, and test with card
-`4242 4242 4242 4242`. Production requires the key and registers its own
-webhook with Stripe on the first checkout. In development, emails (with one
-QR code per ticket) go to the project server log instead of being sent.
-
-## How it's built
-
-Gatestub needed guest card checkout, QR code tickets by email, a phone door page, and live ticket and check-in counts. Each of those is a part of Elements, so the agent spent its 22 minutes on the venue's night itself.
-
-- **Live ticket counts.** Ticket types are a LiveTable. Database triggers keep sold and checked-in counts current as tickets are issued and scanned and broadcast each change, so tickets remaining and checked in versus sold update on every open screen.
-
-- **Card checkout with just an email.** Checkout reads prices and stock under a row lock, holds the tickets and sends the fan to Stripe. Tickets are issued when the fan returns and again when Stripe's webhook arrives, once either way. Until a Stripe key is set, the pay button opens a test checkout inside the app that records the payment through the same function, so tickets and emails work from the start. With one secret key it goes to Stripe, and in production the app registers its own webhook on the first checkout.
-
-- **Ticket emails from a job.** Issuing tickets schedules a job in the same transaction, and it emails one QR code per ticket, inline and as an attachment.
-
-- **Door check-in.** Door staff scan a QR code with the phone's camera or search by name, and an `@rpc` function admits each ticket once and answers valid, already checked in or not found.
-
-- **Sessions and roles.** Admin and door accounts sign in to their own pages, and admins create shows and see sales per show.
-
-- **Data from SQL files.** Migrations define the schema and seed four upcoming shows with drawn posters and sales, plus tonight's show with 141 of 230 checked in. The project server applied each one as soon as it was saved.
-
-## Why Elements
-
-Elements is an integrated full-stack app framework and a project server. The project server checks the agent's work as it builds: it type-checks the server and browser code, analyzes the program, applies migrations and runs the tests, then reports the results to the agent. A security mistake, such as calling a server-only function from the browser, is a compile error. The agent reads the report and fixes its own mistakes before it tells you a feature is done. The same checks run on every feature you ask for next.
+The build server checks the agent's work as the agent builds: it type checks the server and browser code, applies migrations and reports each error to the agent. A security mistake, such as calling a server-only function from the browser, is a compile error. The agent reads the report and fixes its own mistakes before it tells you a feature is done. The same checks run on every feature you ask for next.

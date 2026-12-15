@@ -1,0 +1,76 @@
+{
+  "base": "http://localhost:4120",
+  "out": "/Users/cmather/elements/projects/demos/_shots/ticketing",
+  "debugPort": 9420,
+  "steps": [
+    {
+      "goto": "/signin"
+    },
+    {
+      "wait": 800
+    },
+    {
+      "type": "#email",
+      "text": "admin@gatestub.test"
+    },
+    {
+      "type": "#password",
+      "text": "backstage"
+    },
+    {
+      "click": "button[type=submit]"
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "goto": "/admin"
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "shot": "sales"
+    },
+    {
+      "eval": "document.querySelector('a[href^=\"/admin/shows/\"]:not([href$=new])').click()"
+    },
+    {
+      "wait": 2000
+    },
+    {
+      "shot": "show-sales"
+    },
+    {
+      "goto": "/door"
+    },
+    {
+      "wait": 2500
+    },
+    {
+      "eval": "[...document.querySelectorAll('[role=tab]')].find(e=>/search/i.test(e.textContent)).click()"
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "type": "input[placeholder^=Name]",
+      "text": "an"
+    },
+    {
+      "wait": 2000
+    },
+    {
+      "shot": "door"
+    },
+    {
+      "goto": "/"
+    },
+    {
+      "wait": 2500
+    },
+    {
+      "shot": "shows"
+    }
+  ]
+}

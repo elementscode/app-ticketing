@@ -15,11 +15,10 @@ function onSignout() {
       <div class={["page-shell site-header-inner row", width]}>
         <a href="/" class="site-brand row">
           <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="currentColor" d="M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v3a3 3 0 0 0 0 6v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a3 3 0 0 0 0-6z"/>
-            <path stroke="var(--bg)" stroke-width="1.6" stroke-dasharray="2 2" d="M15 5v14"/>
+            <rect width="24" height="24" rx="4.5" fill="currentColor"/>
+            <path d="M9.5 6.6 L15.1 12 L9.5 17.4" stroke="#fff" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
           </svg>
-          <span>{config.venue.name}</span>
-          <span class="site-brand-sub">tickets</span>
+          <span>Ticketing</span>
         </a>
 
         <nav class="site-nav cluster is-md">
