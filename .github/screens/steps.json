@@ -1,7 +1,6 @@
 {
-  "base": "http://localhost:4120",
-  "out": "/Users/cmather/elements/projects/demos/_shots/ticketing",
-  "debugPort": 9420,
+  "base": "http://localhost:4000",
+  "out": ".github/screens",
   "steps": [
     {
       "goto": "/signin"
@@ -11,7 +10,7 @@
     },
     {
       "type": "#email",
-      "text": "admin@gatestub.test"
+      "text": "admin@example.com"
     },
     {
       "type": "#password",

@@ -1,8 +1,8 @@
 -- demo rows: two venue logins, five shows with posters, and ticket sales
 
 insert into users (email, name, passwordHash, role) values
-  ('admin@gatestub.test', 'Ramona Vega', crypt('backstage', genSalt('bf', 10)), 'admin'),
-  ('door@gatestub.test',  'Theo Park',   crypt('frontdoor', genSalt('bf', 10)), 'door');
+  ('admin@example.com', 'Ramona Vega', crypt('backstage', genSalt('bf', 10)), 'admin'),
+  ('door@example.com',  'Theo Park',   crypt('frontdoor', genSalt('bf', 10)), 'door');
 
 create temporary table seedShows (
   slot integer,
@@ -117,7 +117,7 @@ do $$
 declare
   tz text := 'America/New_York';
   today date := (now() at time zone 'America/New_York')::date;
-  doorUser uuid := (select id from users where email = 'door@gatestub.test');
+  doorUser uuid := (select id from users where email = 'door@example.com');
   firstNames text[] := array['Ada','Ben','Cleo','Dev','Eli','Fern','Gus','Hana','Ivy','Jonah','Kira','Leo','Mona','Nico','Opal','Pete','Quinn','Rosa','Sam','Tess','Uma','Vic','Wren','Xavi','Yara','Zeke','Alma','Bo','Cyrus','Dina','Emil','Faye','Gio','Hugo','Iris','Jude','Kai','Lena','Milo','Nora'];
   lastNames text[] := array['Alvarez','Brooks','Chen','Dubois','Ellis','Fischer','Garcia','Hughes','Ito','Jensen','Khan','Lopez','Morgan','Nakamura','Okafor','Patel','Quint','Reyes','Silva','Turner','Ueda','Vance','Walsh','Xu','Young','Zimmer','Abbott','Byrne','Castro','Diaz'];
   s record;

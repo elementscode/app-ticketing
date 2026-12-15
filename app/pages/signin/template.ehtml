@@ -18,8 +18,8 @@ interface SigninForm {
 }
 
 export const DEMO_LOGINS = [
-  { role: "Admin", email: "admin@gatestub.test", password: "backstage" },
-  { role: "Door", email: "door@gatestub.test", password: "frontdoor" },
+  { role: "Admin", email: "admin@example.com", password: "backstage" },
+  { role: "Door", email: "door@example.com", password: "frontdoor" },
 ];
 
 function onSubmit(form: SigninForm, next: string) {

@@ -46,7 +46,7 @@
   },
   email: {
     live: env<boolean>("EMAIL_LIVE", false),
-    from: "tickets@gatestub.test",
+    from: "tickets@example.com",
     host: env("SMTP_HOST"),
     port: env<number>("SMTP_PORT", 587),
     user: env("SMTP_USER"),
