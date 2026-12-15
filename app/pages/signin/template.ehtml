@@ -59,13 +59,13 @@ function onUse(form: SigninForm, next: string, email: string, password: string) 
           <Field label="Email" name="email" required>
             <Input type="email"
                    value={form.email}
-                   attrs={{ id: "email", autocomplete: "email", autocapitalize: "none", spellcheck: "false" }} />
+                   id="email" autocomplete="email" autocapitalize="none" spellcheck="false" />
           </Field>
 
           <Field label="Password" name="password" required>
             <Input type="password"
                    value={form.password}
-                   attrs={{ id: "password", autocomplete: "current-password" }} />
+                   id="password" autocomplete="current-password" />
           </Field>
 
           <Button type="submit" variant="primary" block>Sign in</Button>
