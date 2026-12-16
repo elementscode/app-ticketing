@@ -2,7 +2,7 @@ import "./style.css";
 import config from "#config";
 import favicon from "#app/shared/assets/favicons/favicon.svg";
 import jsQR from "jsqr";
-import { LiveView, redirect } from "@elements/app";
+import { LifecycleEvent, LiveView, redirect } from "@elements/app";
 import { Layout } from "#app/shared/templates/layout";
 import { Show, TicketType } from "#app/shared/services/shows";
 import { when, time, day } from "#app/shared/format";
@@ -198,7 +198,7 @@ function onMode(door: DoorState, value: string) {
   }
 }
 
-function onVideoInsert(e: Event) {
+function onVideoInsert(e: LifecycleEvent) {
   cam.video = e.target as HTMLVideoElement;
 }
 
