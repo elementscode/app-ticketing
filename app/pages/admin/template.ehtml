@@ -5,7 +5,7 @@ import { LiveView } from "@elements/app";
 import { Layout } from "#app/shared/templates/layout";
 import { Show, TicketType, posterUrl, typesFor, sales } from "#app/shared/services/shows";
 import { money, day, when, time } from "#app/shared/format";
-import { Button } from "@elements/ui/button";
+import { ButtonLink } from "@elements/ui/button";
 import { Card, CardHeader, CardTitle } from "@elements/ui/card";
 import { Table, TableHead, TableCell } from "@elements/ui/table";
 import { Progress } from "@elements/ui/progress";
@@ -34,7 +34,7 @@ export interface PastShow {
             <h1>Sales</h1>
           </div>
           <div class="cluster">
-            <Button href="/admin/shows/new" variant="primary">New show</Button>
+            <ButtonLink href="/admin/shows/new" variant="primary">New show</ButtonLink>
           </div>
         </div>
 
@@ -87,7 +87,7 @@ export interface PastShow {
                               size="sm"
                               value={sales(typesFor(types, show.id)).sold}
                               max={sales(typesFor(types, show.id)).capacity}
-                              attrs={{ "aria-label": `${show.title} sold` }} />
+                              aria-label={`${show.title} sold`} />
                   </TableCell>
                   <TableCell align="end">{money(sales(typesFor(types, show.id)).revenue)}</TableCell>
                   <TableCell align="end">{sales(typesFor(types, show.id)).checkedIn}</TableCell>

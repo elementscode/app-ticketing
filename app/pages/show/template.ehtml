@@ -129,7 +129,7 @@ async function onSubmit(form: BuyForm) {
                              max={most(form, t)}
                              incrementLabel={`One more ${t.name}`}
                              decrementLabel={`One fewer ${t.name}`}
-                             attrs={{ "aria-label": `${t.name} tickets` }}
+                             aria-label={`${t.name} tickets`}
                              onValueChange={(v) => onQuantity(form, t, v)} />
               </div>
 
@@ -137,14 +137,14 @@ async function onSubmit(form: BuyForm) {
                 <Alert e:if={form.errors.quantities} variant="danger" description={form.errors.quantities?.[0] ?? ""} />
 
                 <Field label="Name for the door" name="name" error={form.errors.name?.[0] ?? ""}>
-                  <Input value={form.name} placeholder="Ada Lovelace" attrs={{ id: "name", autocomplete: "name" }} />
+                  <Input value={form.name} placeholder="Ada Lovelace" id="name" autocomplete="name" />
                 </Field>
 
                 <Field label="Email for your tickets" name="email" error={form.errors.email?.[0] ?? ""}>
                   <Input type="email"
                          value={form.email}
                          placeholder="ada@example.com"
-                         attrs={{ id: "email", autocomplete: "email", autocapitalize: "none", spellcheck: "false" }} />
+                         id="email" autocomplete="email" autocapitalize="none" spellcheck="false" />
                 </Field>
 
                 <div class="total row">

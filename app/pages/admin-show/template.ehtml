@@ -7,7 +7,7 @@ import { Layout } from "#app/shared/templates/layout";
 import { Show, TicketType, posterUrl, remaining, sales } from "#app/shared/services/shows";
 import { money, longDay, day, time } from "#app/shared/format";
 import { RecentOrder, TypeForm, addTicketType, setQuantity } from "./services";
-import { Button } from "@elements/ui/button";
+import { Button, ButtonLink } from "@elements/ui/button";
 import { Alert, AlertDescription } from "@elements/ui/alert";
 import { Card, CardHeader, CardTitle, CardContent } from "@elements/ui/card";
 import { Table, TableHead, TableCell } from "@elements/ui/table";
@@ -79,8 +79,8 @@ function pct(n: number, of: number): string {
             </div>
           </div>
           <div class="cluster">
-            <Button href={`/shows/${show.id}`} variant="ghost">Public page</Button>
-            <Button href={`/door/${show.id}`} variant="primary">Open door</Button>
+            <ButtonLink href={`/shows/${show.id}`} variant="ghost">Public page</ButtonLink>
+            <ButtonLink href={`/door/${show.id}`} variant="primary">Open door</ButtonLink>
           </div>
         </div>
 
@@ -133,7 +133,7 @@ function pct(n: number, of: number): string {
                                  size="sm"
                                  buttons="none"
                                  min={t.sold}
-                                 attrs={{ "aria-label": `${t.name} quantity` }}
+                                 aria-label={`${t.name} quantity`}
                                  onValueCommit={() => onQuantity(t, status)} />
                   </TableCell>
                   <TableCell align="end">{t.sold}</TableCell>
@@ -149,13 +149,13 @@ function pct(n: number, of: number): string {
 
             <form class="add-type" onsubmit={() => onAddType(show.id, add)}>
               <Field label="New ticket type" error={add.errors.name?.[0] ?? ""} reserveError={false}>
-                <Input value={add.name} placeholder="VIP, Early bird…" attrs={{ id: "type-name" }} />
+                <Input value={add.name} placeholder="VIP, Early bird…" id="type-name" />
               </Field>
               <Field label="Price ($)" error={add.errors.price?.[0] ?? ""} reserveError={false}>
-                <Input value={add.price} placeholder="25" attrs={{ id: "type-price", inputmode: "decimal" }} />
+                <Input value={add.price} placeholder="25" id="type-price" inputmode="decimal" />
               </Field>
               <Field label="Quantity" error={add.errors.quantity?.[0] ?? ""} reserveError={false}>
-                <Input value={add.quantity} placeholder="50" attrs={{ id: "type-qty", inputmode: "numeric" }} />
+                <Input value={add.quantity} placeholder="50" id="type-qty" inputmode="numeric" />
               </Field>
               <Button type="submit">Add</Button>
             </form>

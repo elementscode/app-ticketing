@@ -6,7 +6,7 @@ import type { FieldErrors } from "@elements/app";
 import { Layout } from "#app/shared/templates/layout";
 import { ShowForm, createShow } from "./services";
 import type { TypeForm } from "#app/pages/admin-show/services";
-import { Button } from "@elements/ui/button";
+import { Button, ButtonLink } from "@elements/ui/button";
 import { Icon } from "@elements/ui/icon";
 import { Alert } from "@elements/ui/alert";
 import { Card, CardHeader, CardTitle, CardContent } from "@elements/ui/card";
@@ -96,26 +96,26 @@ function previewUrl(poster: File | undefined): string {
           <Card>
             <CardContent class="stack">
               <Field label="Headliner" error={state.errors.title?.[0] ?? ""}>
-                <Input value={state.form.title} placeholder="Mercury Fuzz Choir" attrs={{ id: "title" }} />
+                <Input value={state.form.title} placeholder="Mercury Fuzz Choir" id="title" />
               </Field>
 
               <Field label="Support">
-                <Input value={state.form.support} placeholder="with Lowercase Saints" attrs={{ id: "support" }} />
+                <Input value={state.form.support} placeholder="with Lowercase Saints" id="support" />
               </Field>
 
               <Field label="Description">
-                <Textarea value={state.form.description} placeholder="One or two lines for the show page." attrs={{ id: "description" }} />
+                <Textarea value={state.form.description} placeholder="One or two lines for the show page." id="description" />
               </Field>
 
               <div class="when-row">
                 <Field label="Date" invalid={!!state.errors.date} reserveError={false}>
-                  <DatePicker value={state.form.date} block invalid={!!state.errors.date} placeholder="Pick a date" attrs={{ id: "date" }} />
+                  <DatePicker value={state.form.date} block invalid={!!state.errors.date} placeholder="Pick a date" id="date" />
                 </Field>
                 <Field label="Doors" invalid={!!state.errors.doors} reserveError={false}>
-                  <TimePicker value={state.form.doors} block invalid={!!state.errors.doors} attrs={{ id: "doors" }} />
+                  <TimePicker value={state.form.doors} block invalid={!!state.errors.doors} id="doors" />
                 </Field>
                 <Field label="Show" invalid={!!state.errors.starts} reserveError={false}>
-                  <TimePicker value={state.form.starts} block invalid={!!state.errors.starts} attrs={{ id: "starts" }} />
+                  <TimePicker value={state.form.starts} block invalid={!!state.errors.starts} id="starts" />
                 </Field>
               </div>
               <p e:if={state.errors.date || state.errors.doors || state.errors.starts} class="error">
@@ -132,7 +132,7 @@ function previewUrl(poster: File | undefined): string {
             <CardContent class="row is-start gap-4">
               <img e:if={state.form.poster.length > 0} class="poster-preview" src={previewUrl(state.form.poster[0])} alt="Poster preview" width="128" height="192">
               <div class="field">
-                <Input type="file" files={state.form.poster} attrs={{ accept: "image/png,image/jpeg,image/webp,image/gif", "aria-label": "Poster image" }} />
+                <Input type="file" files={state.form.poster} accept="image/png,image/jpeg,image/webp,image/gif" aria-label="Poster image" />
                 <p class="hint">Portrait, 2:3 works best. PNG, JPEG, WebP or GIF under 4 MB.</p>
                 <p e:if={state.errors.poster} class="error">{state.errors.poster?.[0]}</p>
               </div>
@@ -151,9 +151,9 @@ function previewUrl(poster: File | undefined): string {
                 <span></span>
               </div>
               <div e:for={t of state.form.types} class="type-row">
-                <Input value={t.name} placeholder="General admission" attrs={{ "aria-label": "Ticket type name" }} />
-                <Input value={t.price} placeholder="20" attrs={{ "aria-label": "Price in dollars", inputmode: "decimal" }} />
-                <Input value={t.quantity} placeholder="200" attrs={{ "aria-label": "Quantity", inputmode: "numeric" }} />
+                <Input value={t.name} placeholder="General admission" aria-label="Ticket type name" />
+                <Input value={t.price} placeholder="20" aria-label="Price in dollars" inputmode="decimal" />
+                <Input value={t.quantity} placeholder="200" aria-label="Quantity" inputmode="numeric" />
                 <Button variant="ghost" size="sm" icon label="Remove ticket type" onclick={() => onRemoveRow(state, t)}><Icon name="x" /></Button>
               </div>
               <p e:if={state.errors.types} class="error">{state.errors.types?.[0]}</p>
@@ -167,7 +167,7 @@ function previewUrl(poster: File | undefined): string {
 
           <div class="cluster">
             <Button type="submit" variant="primary" size="lg" loading={state.busy}>Create show and put on sale</Button>
-            <Button href="/admin" variant="ghost" size="lg">Cancel</Button>
+            <ButtonLink href="/admin" variant="ghost" size="lg">Cancel</ButtonLink>
           </div>
         </form>
       </div>

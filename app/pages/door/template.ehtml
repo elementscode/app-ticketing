@@ -2,7 +2,7 @@ import "./style.css";
 import config from "#config";
 import favicon from "#app/shared/assets/favicons/favicon.svg";
 import jsQR from "jsqr";
-import { LiveView, redirect } from "@elements/app";
+import { LifecycleEvent, LiveView, redirect } from "@elements/app";
 import { Layout } from "#app/shared/templates/layout";
 import { Show, TicketType } from "#app/shared/services/shows";
 import { when, time, day } from "#app/shared/format";
@@ -198,7 +198,7 @@ function onMode(door: DoorState, value: string) {
   }
 }
 
-function onVideoInsert(e: Event) {
+function onVideoInsert(e: LifecycleEvent) {
   cam.video = e.target as HTMLVideoElement;
 }
 
@@ -370,7 +370,7 @@ function onShowChange(e: Event) {
                         size="sm"
                         value={show.id}
                         options={showOptions(shows)}
-                        attrs={{ "aria-label": "Show" }}
+                        aria-label="Show"
                         onchange={onShowChange} />
         </div>
 
@@ -386,7 +386,7 @@ function onShowChange(e: Event) {
           <Progress class="count-bar"
                     value={totals(types).checkedIn}
                     max={Math.max(totals(types).sold, 1)}
-                    attrs={{ "aria-label": "Checked in" }} />
+                    aria-label="Checked in" />
           <div class="count-types cluster">
             <span e:for={t of types.sort((a, b) => a.position - b.position)}>{t.name} {t.checkedIn}/{t.sold}</span>
           </div>
@@ -426,7 +426,7 @@ function onShowChange(e: Event) {
                 <Input value={door.manual}
                        placeholder="Or type the ticket code"
                        class="font-mono"
-                       attrs={{ "aria-label": "Ticket code", autocapitalize: "characters", autocomplete: "off", spellcheck: "false" }} />
+                       aria-label="Ticket code" autocapitalize="characters" autocomplete="off" spellcheck="false" />
                 <Button type="submit" disabled={!door.manual.trim()}>Check</Button>
               </form>
             </div>
@@ -440,7 +440,7 @@ function onShowChange(e: Event) {
                      value={door.query}
                      oninput={() => onSearchInput(door, show.id)}
                      placeholder="Name, email or code"
-                     attrs={{ "aria-label": "Search by name, email or code", autocomplete: "off", spellcheck: "false" }} />
+                     aria-label="Search by name, email or code" autocomplete="off" spellcheck="false" />
 
               <p e:if={door.searched && door.hits.length === 0} class="hint">No tickets for this show match “{door.searched}”.</p>
 
